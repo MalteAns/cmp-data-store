@@ -27,18 +27,17 @@ kotlin {
     sourceSets {
         val desktopMain = getByName("desktopMain")
         androidMain.dependencies {
-            implementation(libs.compose.ui.tooling.preview)
-            implementation(libs.androidx.activity.compose)
+            // Koin
+            implementation(libs.koin.android)
         }
 
         commonMain.dependencies {
-            implementation(libs.kotlin.stdlib)
-
-            implementation(libs.bundles.compose)
-            implementation(libs.compose.material3)
-
             api(libs.datastore)
             api(libs.datastore.preferences)
+
+            // Koin
+            api(libs.koin.core)
+            implementation(libs.koin.compose)
         }
 
         desktopMain.dependencies {
