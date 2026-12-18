@@ -8,7 +8,11 @@ plugins {
 kotlin {
     android {
         namespace = "de.malteans.datastore"
-        compileSdk = 37
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = 30
     }
 
